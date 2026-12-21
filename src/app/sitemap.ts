@@ -1,3 +1,4 @@
+import { tratamientosOcultos } from "@/data/tratamientosOcultos";
 import type { MetadataRoute } from "next";
 import { serverClient } from "@/lib/sanity.client";
 import fs from "fs/promises";
@@ -26,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const files = await fs.readdir(treatmentsDir);
     
     treatmentEntries = files
-      .filter(file => file.endsWith(".json"))
+      .filter(file => file.endsWith(".json") && !tratamientosOcultos.includes(file.replace(".json", "")))
       .map(file => ({
         url: `${siteUrl}/tratamientos/${file.replace(".json", "")}`,
         lastModified: now, // Simplificado, podrías leer mtime si quisieras
