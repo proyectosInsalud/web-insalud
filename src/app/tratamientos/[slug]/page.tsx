@@ -17,6 +17,7 @@ import { HighlightCTASection } from "@/components/tratamientos/item/HighlightCTA
 import { ReservationModal } from "@/components/common/ReservationModal";
 import { Metadata  } from "next";
 import { cache } from "react";
+import { tratamientosOcultos } from "@/data/tratamientosOcultos";
 
 export const revalidate = 86400;
 
@@ -28,6 +29,8 @@ type PageProps = {
 const getServicioDetalle = cache(async (
   slug: string
 ): Promise<TypeDiagnostico | null> => {
+  if (tratamientosOcultos.includes(slug)) return null;
+
   try {
     const detailFilePath = path.join(
       process.cwd(),
@@ -49,7 +52,8 @@ export async function generateStaticParams() {
       .filter(file => file.endsWith(".json"))
       .map(file => ({
         slug: file.replace(".json", ""),
-      }));
+      }))
+      .filter(({ slug }) => !tratamientosOcultos.includes(slug));
   } catch (error) {
     console.error("Error generating treatments static params:", error);
     return [];

@@ -1,4 +1,6 @@
-export const servicesItems = [
+import { tratamientosOcultos } from "./tratamientosOcultos";
+
+const todosLosServicios = [
     {
         id: 1,
         name: "Chequeo prostático",
@@ -139,3 +141,7 @@ export const servicesItems = [
     },
 
 ]
+
+export const servicesItems = todosLosServicios.filter(
+    (item) => !tratamientosOcultos.includes(item.slug)
+);
